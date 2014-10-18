@@ -8,12 +8,13 @@
   * [Path](#path)
   * [Maths](#maths)
   * [Reverse](#reverse)
-  * String
+  * [String](#string)
   * Type
   * Uuid
 
-Since `unsigned char` is a very useful type for image processing and anything else dealing with binary data the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
-The library uses a header naming convention where an ".hpp" file is a header that also contains implementation and an ".h" file has an underlying ".cpp" file. If you only use parts of the library represented by ".hpp" files you will not need to link libemergent into your application.
+Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
+
+The library uses a header naming convention where an ".hpp" file contains the implementation whereas an ".h" file has an underlying ".cpp" source file. If you only use parts of the library represented by ".hpp" files then you will not need to link libemergent into your application.
 
 ## Buffer<>
 
@@ -215,7 +216,7 @@ int main(int argc, char *argv[])
 
 ## Maths
 
-The Maths class contains a static helper functions:
+The Maths class contains a few static helper functions:
 
   * `clamp` for clamping values of one type within the numeric limits of another.
   * `nrand` for generating a normalised pseudo-random number (0.0 to 1.0).
@@ -240,3 +241,16 @@ int main(int argc, char *argv[])
     }
 }
 ```
+
+## String
+
+The String class is simply a container for some static helper functions:
+
+  * `demangle` will demangle a function name (gcc only).
+  * `load` will load an entire file into a std::string.
+  * `save` will save a std::string to a file (overwriting a file if it already exists).
+  * `explode` will split a string at the specified delimiters and return a std::vector<std::string>.
+  * `lowercase` will transform a string to lowercase.
+  * `hyphenate` will return a lowercase hyphenated string from a camel-cased one (for example, given "HelloWorld" it would return "hello-world").
+  * `trim` will trim a specified character from both ends of a string.
+
