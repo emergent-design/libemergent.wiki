@@ -3,13 +3,14 @@
   * [Buffer<>](#buffer)
   * [Image<>](#image)
   * [Redis](#redis)
+  * [ResetEvent](#resetevent)
   * [DateTime](#datetime)
   * [Logger](#logger)
   * [Path](#path)
   * [Maths](#maths)
   * [Reverse](#reverse)
   * [String](#string)
-  * Type
+  * [Type](#type)
   * Uuid
 
 Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
@@ -141,6 +142,11 @@ int main(int argc, char *argv[])
 }
 ```
 
+## ResetEvent
+
+Threading helper capable of acting as a manual and auto reset event.
+
+
 ## DateTime
 
 Basic wrapper around a time_t representing a UTC timestamp. Contains methods for converting to/from ISO 8601 and for incrementing/decrementing the timestamp.
@@ -254,3 +260,22 @@ The String class is simply a container for some static helper functions:
   * `hyphenate` will return a lowercase hyphenated string from a camel-cased one (for example, given "HelloWorld" it would return "hello-world").
   * `trim` will trim a specified character from both ends of a string.
 
+
+## Type
+
+A system for registering types and allowing new instances to be constructed by string name.
+
+```cpp
+#include <emergent/Type.h>
+using namespace emergent;
+
+class Base {};
+class Derived : public Base {};
+
+REGISTER_TYPE(Base, Derived)
+
+int main(int argc, char *argv[])
+{
+    unique_ptr<Base> instance = Type<Base>::Create("Derived");
+}
+```
