@@ -230,7 +230,7 @@ The Maths class contains a few static helper functions:
 
 ## Reverse
 
-A wrapper for STL containers that switch the begin/end for rbegin/rend so that they can be used in a range-based for loop.
+A wrapper for STL containers that will switch the begin/end for rbegin/rend so that they can be used in a range-based for loop.
 
 ```cpp
 #include <emergent/Reverse.hpp>
