@@ -5,7 +5,7 @@
   * [Redis](#redis)
   * [DateTime](#datetime)
   * [Logger](#logger)
-  * Path
+  * [Path](#path)
   * Maths
   * Reverse
   * Type
@@ -20,7 +20,6 @@ A `Buffer` is a container primarily used as storage for the `Image` class but ca
 
 ```cpp
 #include <emergent/struct/Buffer.hpp>
-
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -42,7 +41,6 @@ The `Image` class supports a number of types (the default being byte) along with
 
 ```cpp
 #include <emergent/image/Image.hpp>
-
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -86,7 +84,6 @@ This contains the base `Redis` class which deals with synchronous connections an
 
 ```cpp
 #include <emergent/redis/Redis.hpp>
-
 using namespace emergent::redis;
 
 int main(int argc, char *argv[])
@@ -118,7 +115,6 @@ The standard `Redis` class supports the `PUBLISH` command but subscriptions requ
 
 ```cpp
 #include <emergent/redis/Subscription.hpp>
-
 using namespace emergent::redis;
 
 int main(int argc, char *argv[])
@@ -149,7 +145,6 @@ Basic wrapper around a time_t representing a UTC timestamp. Contains methods for
 
 ```cpp
 #include <emergent/DateTime.hpp>
-
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -166,7 +161,6 @@ The class `logger` is a singleton that can be initialised with multiple sinks fo
 
 ```cpp
 #include <emergent/Logger.h>
-
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -184,5 +178,36 @@ int main(int argc, char *argv[])
 
     // Formatted logging macro (based on tinyformat)
     FLOG(error, "There was an error: %s", errorString);
+}
+```
+
+
+## Path
+
+This is a helper for manipulating paths, checking their status, iterating over directories and creation/deletion. It borrows from the [boost](http://www.boost.org/) filesystem implementation.
+
+NOTE: The backend is only implemented for linux at this time. It may not be worth completing since a [filesystem technical specification](http://isocpp.org/blog/2013/06/new-paper-n3693-working-draft-technical-specification-file-system-beman-daw) is being developed as part of the C++ standards which would render it redundant.
+
+```cpp
+#include <emergent/Path.h>
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    // Initialise a path to a directory
+    Path path = "/home";
+
+    // Paths can be concatenated
+    path = path / "test";
+
+    // Iterate over directory "/home/test"
+    for(auto &child : path.children())
+    {
+        // Check if child is a file
+        if (child.file())
+        {
+            cout << child.filename() << endl;
+        }
+    }
 }
 ```
