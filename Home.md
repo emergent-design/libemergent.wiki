@@ -255,7 +255,7 @@ The String class is simply a container for some static helper functions:
   * `demangle` will demangle a function name (gcc only).
   * `load` will load an entire file into a std::string.
   * `save` will save a std::string to a file (overwriting a file if it already exists).
-  * `explode` will split a string at the specified delimiters and return a std::vector<std::string>.
+  * `explode` will split a string at the specified delimiters and return a `std::vector<std::string>`.
   * `lowercase` will transform a string to lowercase.
   * `hyphenate` will return a lowercase hyphenated string from a camel-cased one (for example, given "HelloWorld" it would return "hello-world").
   * `trim` will trim a specified character from both ends of a string.
