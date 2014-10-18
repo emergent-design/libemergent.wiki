@@ -11,7 +11,7 @@
   * [Reverse](#reverse)
   * [String](#string)
   * [Type](#type)
-  * Uuid
+  * [Uuid](#uuid)
 
 Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
 
@@ -277,5 +277,29 @@ REGISTER_TYPE(Base, Derived)
 int main(int argc, char *argv[])
 {
     unique_ptr<Base> instance = Type<Base>::Create("Derived");
+}
+```
+
+## Uuid
+
+Creates a [UUID](http://en.wikipedia.org/wiki/Universally_unique_identifier) using the [std::mersenne_twister_engine](http://en.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine) to generate random numbers. 
+
+```cpp
+#include <emergent/Uuid.hpp>
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    Uuid id;
+
+    // Convert to its canonical form (xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx)
+    // where 'y' is one of 8, 9, a or b
+    cout << id.to_string() << endl;
+
+    // Alternatively convert to a std::vector<byte>
+    for (auto &b : id.to_binary())
+    {
+        ...
+    }
 }
 ```
