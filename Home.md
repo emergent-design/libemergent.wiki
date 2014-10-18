@@ -3,8 +3,8 @@
   * [Buffer<>](#buffer)
   * [Image<>](#image)
   * [Redis](#redis)
-  * DateTime
-  * Logger
+  * [DateTime](#datetime)
+  * [Logger](#logger)
   * Path
   * Maths
   * Reverse
@@ -12,6 +12,7 @@
   * Uuid
 
 Since `unsigned char` is a very useful type for image processing and anything else dealing with binary data the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
+The library uses a header naming convention where an ".hpp" file is a header that also contains implementation and an ".h" file has an underlying ".cpp" file. If you only use parts of the library represented by ".hpp" files you will not need to link libemergent into your application.
 
 ## Buffer<>
 
@@ -139,5 +140,49 @@ int main(int argc, char *argv[])
         sub.Listen();
         this_thread::sleep_for(milliseconds(10));
     }
+}
+```
+
+## DateTime
+
+Basic wrapper around a time_t representing a UTC timestamp. Contains methods for converting to/from ISO 8601 and for incrementing/decrementing the timestamp.
+
+```cpp
+#include <emergent/DateTime.hpp>
+
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    auto time = DateTime::Now().AddDays(4).AddSeconds(21);
+
+    cout << time.FormatISO() << endl;
+}
+```
+
+## Logger
+
+The class `logger` is a singleton that can be initialised with multiple sinks for directing log output. The header also provides macros for logging.
+
+```cpp
+#include <emergent/Logger.h>
+
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    // Logs to std::cout
+    logger::instance().add(new sink::console());
+
+    // Will also log to syslog (only available on linux)
+    logger::instance().add(new sink::syslog());
+
+    ...
+
+    // Simple logging macro 
+    LOG(info, "Something happened here");
+
+    // Formatted logging macro (based on tinyformat)
+    FLOG(error, "There was an error: %s", errorString);
 }
 ```
