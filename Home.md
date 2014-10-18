@@ -6,8 +6,9 @@
   * [DateTime](#datetime)
   * [Logger](#logger)
   * [Path](#path)
-  * Maths
-  * Reverse
+  * [Maths](#maths)
+  * [Reverse](#reverse)
+  * String
   * Type
   * Uuid
 
@@ -201,13 +202,41 @@ int main(int argc, char *argv[])
     path = path / "test";
 
     // Iterate over directory "/home/test"
-    for(auto &child : path.children())
+    for (auto &child : path.children())
     {
         // Check if child is a file
         if (child.file())
         {
             cout << child.filename() << endl;
         }
+    }
+}
+```
+
+## Maths
+
+The Maths class contains a static helper functions:
+
+  * `clamp` for clamping values of one type within the numeric limits of another.
+  * `nrand` for generating a normalised pseudo-random number (0.0 to 1.0).
+  * `COS` and `SIN` lookup tables for integer angles in degrees (0 to 360).
+
+## Reverse
+
+A wrapper for STL containers that switch the begin/end for rbegin/rend so that they can be used in a range-based for loop.
+
+```cpp
+#include <emergent/Reverse.hpp>
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    vector<string> values = { "a", "b", "c" };
+
+    for (auto &s : reverse(values))
+    {
+        // Will print out "c" first 
+        cout << s << endl;
     }
 }
 ```
