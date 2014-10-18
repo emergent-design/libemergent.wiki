@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
 
 ## Image<>
 
-The `Image` class supports a number of types (the default being byte) along with a set of depths such as 8-bit greyscale and 25-bit RGB. It provides raw access to the pixel data as a contiguous block which makes it simpler to implement image processing algorithms based around it.
+The `Image` class supports a number of types (the default being byte) along with a set of depths such as 8-bit greyscale and 24-bit RGB. It provides raw access to the pixel data as a contiguous block which makes it simpler to implement image processing algorithms based around it.
 
 ```cpp
 #include <emergent/image/Image.hpp>
