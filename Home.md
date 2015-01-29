@@ -108,6 +108,10 @@ int main(int argc, char *argv[])
 }
 ```
 
+### RedisMultiplexer.hpp
+
+This is a thread-safe implementation which maintains a single Redis connection. It supports automatic [pipelining](http://redis.io/topics/pipelining) of concurrent calls. Since `RedisMultiplexer` is derived from `Redis` it is identical in use and contains all of the same helper functions.
+
 ### RedisBinBag.hpp
 
 Since Redis is binary safe, `RedisBinBag` is derived from the `Redis` class and adds functions specifically for handling binary data. It can be used to store/retrieve images of type `Image<>` and other binary data stored as either `Buffer<>` or `std::vector<>`.
