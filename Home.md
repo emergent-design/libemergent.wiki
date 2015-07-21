@@ -340,7 +340,7 @@ int main(int argc, char *argv[])
             {
                 // Profile the sample codeblock called from many threads. When the instance 
                 // goes out of scope the time between construction and destruction is logged.
-                auto p = Profile("my-codeblock");
+                Profile p = { "my-codeblock" };
                 this_thread::sleep_for(milliseconds(10));
             }
         });
