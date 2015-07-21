@@ -12,6 +12,7 @@
   * [String](#string)
   * [Type](#type)
   * [Uuid](#uuid)
+  * [Profile](#profile)
 
 Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
 
@@ -305,5 +306,46 @@ int main(int argc, char *argv[])
     {
         ...
     }
+}
+```
+
+
+## Profile
+
+A simple, lightweight profiler that uses a [concurrent queue](https://github.com/cameron314/concurrentqueue) to store readings in a lock-free and yet thread-safe manner. This means that the profiler itself should provide very little overhead and therefore could be left enabled in production. The Aggregator generates and stores the statistics at regular, configurable intervals. The storage class can be extended so that results can be written wherever you wish.
+
+```cpp
+#include <emergent/profile/Profile.hpp>
+using namespace emergent::profile;
+
+int main(int argc, char *argv[])
+{
+    // Initialise the profile aggregator with a unique ID for this process and the type of 
+    // storage required. Time between aggregations will be 1000ms in this example.
+    if (!Aggregator::Instance().Initialise("my-process", make_unique<ConsoleStorage>(), 1000))
+    {
+        cout << "Problem initialising aggregator" << endl;
+        return -1;
+    }
+
+    const int THREADS = 50;
+    thread t[THREADS];
+
+    for (int i=0; i<THREADS; i++)
+    {
+        t[i] = thread([](){
+            for (int i=0; i<500; i++)
+            {
+                // Profile the sample codeblock called from many threads. When the instance 
+                // goes out of scope the time between construction and destruction is logged.
+                auto p = Profile("my-codeblock");
+                this_thread::sleep_for(milliseconds(10));
+            }
+        });
+    }
+
+    for (int i=0; i<THREADS; i++) t[i].join();
+
+    return 0;
 }
 ```
