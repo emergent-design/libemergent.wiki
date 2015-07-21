@@ -314,6 +314,8 @@ int main(int argc, char *argv[])
 
 A simple, lightweight profiler that uses a [concurrent queue](https://github.com/cameron314/concurrentqueue) to store readings in a lock-free and yet thread-safe manner. This means that the profiler itself should provide very little overhead and therefore could be left enabled in production. The Aggregator generates and stores the statistics at regular, configurable intervals. The storage class can be extended so that results can be written wherever you wish.
 
+Please note that the built-in storage classes have an additional dependency on [libentity](https://github.com/emergent-design/libentity) which is used for serialisation of aggregated statistics.
+
 ```cpp
 #include <emergent/profile/Profile.hpp>
 using namespace emergent::profile;
