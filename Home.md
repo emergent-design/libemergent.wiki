@@ -173,7 +173,7 @@ int main(int argc, char *argv[])
 The class `logger` is a singleton that can be initialised with multiple sinks for directing log output. The header also provides macros for logging.
 
 ```cpp
-#include <emergent/Logger.h>
+#include <emergent/logger/Logger.hpp>
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -202,7 +202,7 @@ This is a helper for manipulating paths, checking their status, iterating over d
 NOTE: The backend is only implemented for linux at this time. It may not be worth completing since a [filesystem technical specification](http://isocpp.org/blog/2013/06/new-paper-n3693-working-draft-technical-specification-file-system-beman-daw) is being developed as part of the C++ standards which would render it redundant.
 
 ```cpp
-#include <emergent/Path.h>
+#include <emergent/Path.hpp>
 using namespace emergent;
 
 int main(int argc, char *argv[])
@@ -231,7 +231,7 @@ The Maths class contains a few static helper functions:
 
   * `clamp` for clamping values of one type within the numeric limits of another.
   * `nrand` for generating a normalised pseudo-random number (0.0 to 1.0).
-  * `COS` and `SIN` lookup tables for integer angles in degrees (0 to 360).
+  * `cosine` and `sine` lookup functions for positive integer angles in degrees.
 
 ## Reverse
 
@@ -271,7 +271,7 @@ The String class is simply a container for some static helper functions:
 A system for registering types and allowing new instances to be constructed by string name.
 
 ```cpp
-#include <emergent/Type.h>
+#include <emergent/Type.hpp>
 using namespace emergent;
 
 class Base {};
