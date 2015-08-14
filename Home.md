@@ -17,7 +17,6 @@
 
 Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
 
-The library uses a header naming convention where an ".hpp" file contains the implementation whereas an ".h" file has an underlying ".cpp" source file. If you only use parts of the library represented by ".hpp" files then you will not need to link libemergent into your application.
 
 ## Buffer<>
 
