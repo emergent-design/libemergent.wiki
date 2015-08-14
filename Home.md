@@ -376,7 +376,7 @@ int main(int argc, char *argv[])
     clap['h'].Name("help") .Describe("display this help information")     .Bind(help);
     clap['i']              .Describe("numeric value without a long name") .Bind(iterations);
     clap['m'].Name("mode") .Describe("simple string bind")                .Bind(mode);
-    clap[1].Name("path")   .Describe("first positional argument")         .Bind(path);
+    clap[1]  .Name("path") .Describe("first positional argument")         .Bind(path);
     
     // Invoke the parser
     clap.Parse(argc, argv);
