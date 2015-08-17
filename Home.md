@@ -362,7 +362,7 @@ A basic command-line argument parser with a fluent interface.
  * Binds to variables for value retrieval (bool, string and numeric types).
 
 ```cpp
-#include <emergent/profile/Clap.hpp>
+#include <emergent/Clap.hpp>
 using namespace emergent;
 
 int main(int argc, char *argv[])
