@@ -170,7 +170,7 @@ int main(int argc, char *argv[])
 
 ## Logger
 
-The class `logger` is a singleton that can be initialised with multiple sinks for directing log output. The header also provides macros for logging.
+The class `logger` is a singleton that can be initialised with multiple sinks for directing log output.
 
 ```cpp
 #include <emergent/logger/Logger.hpp>
@@ -179,18 +179,15 @@ using namespace emergent;
 int main(int argc, char *argv[])
 {
     // Logs to std::cout
-    logger::instance().add(new sink::console());
-
-    // Will also log to syslog (only available on linux)
-    logger::instance().add(new sink::syslog());
+    Log::Initialise({ make_unique<logger::Console>() });
 
     ...
 
     // Simple logging macro 
-    LOG(info, "Something happened here");
+    Log::Error("Something happened here");
 
-    // Formatted logging macro (based on tinyformat)
-    FLOG(error, "There was an error: %s", errorString);
+    // Formatted logging
+    Log::Error("There was an error: %s", errorString);
 }
 ```
 
