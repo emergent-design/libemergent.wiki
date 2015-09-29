@@ -9,6 +9,7 @@
   * [Path](#path)
   * [Maths](#maths)
   * [Reverse](#reverse)
+  * [KeyIterator](#keyiterator)
   * [String](#string)
   * [Type](#type)
   * [Uuid](#uuid)
@@ -249,6 +250,25 @@ int main(int argc, char *argv[])
     }
 }
 ```
+
+## KeyIterator
+
+A wrapper for ```std::map<>``` to allow range-based iteration over the keys.
+
+```cpp
+#include <emergent/KeyIterator.hpp>
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    map<int, string> values = { { 0, "a" }, { 2, "b" }, { 4, "c" }};
+
+    for (auto &k : key_iterator(values))
+    {
+        cout << k << endl;
+    }
+}
+``` 
 
 ## String
 
