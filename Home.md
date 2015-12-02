@@ -313,7 +313,7 @@ using namespace emergent;
 
 int main(int argc, char *argv[])
 {
-    Uuid id;
+    uuid id;
 
     // Convert to its canonical form (xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx)
     // where 'y' is one of 8, 9, a or b
