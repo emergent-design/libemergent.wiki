@@ -1,5 +1,3 @@
-# Redis
-
 The Redis classes act as a wrapper around the [hiredis](https://github.com/redis/hiredis) C library. They deal with connections and handling the lifetime of `redisReply` structures.
 
 ### Redis.hpp
