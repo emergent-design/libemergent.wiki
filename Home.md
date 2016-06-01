@@ -303,7 +303,7 @@ int main(int argc, char *argv[])
 
 ## ThreadPool
 
-A simple class that provides a fixed size thread pool which, unlike [std::async](http://en.cppreference.com/w/cpp/thread/async), does not block when the returned future it is destroyed.
+A simple class that provides a fixed size thread pool which, unlike [std::async](http://en.cppreference.com/w/cpp/thread/async), does not block when the returned future is destroyed.
 
 ```cpp
 #include <emergent/thread/Pool.hpp>
