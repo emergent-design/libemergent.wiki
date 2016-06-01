@@ -13,8 +13,9 @@
   * [Type](#type)
   * [Uuid](#uuid)
   * [Profile](#profile)
+  * [ThreadPool](#threadpool)
 
-Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) and therefore the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
+Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
 
 
 ## Buffer<>
@@ -300,3 +301,46 @@ int main(int argc, char *argv[])
 }
 ```
 
+## ThreadPool
+
+A simple class that provides a fixed size thread pool which, unlike [std::async](http://en.cppreference.com/w/cpp/thread/async), does not block when the returned future it is destroyed.
+
+```cpp
+#include <emergent/thread/Pool.hpp>
+using namespace emergent;
+
+int main(int argc, char *argv[])
+{
+    // A pool of 4 threads
+    ThreadPool<4> pool;
+
+    // Run a lambda with no return value.
+    auto a = pool.Run([]() {
+        this_thread::sleep_for(100ms);
+        cout << "a," << flush;
+    });
+
+    // Run a lambda with an integer return value.
+    auto b = pool.Run([]() {
+        this_thread::sleep_for(50ms);
+        cout << "b," << flush;
+        return 42;
+    });
+
+    // You do not need to do anything with the returned future.
+    pool.Run([]() {
+        cout << "c," << flush;
+    });
+
+    // Wait for and retrieve the integer returned from "b".
+    cout << b.get() << "," << flush;
+
+    // Wait for "a" to complete.
+    a.wait();
+
+    // After this it should have printed "c,b,42,a,done"
+    cout << "done" << endl;
+
+    return 0;
+}
+```
