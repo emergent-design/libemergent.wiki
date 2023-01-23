@@ -13,7 +13,7 @@
   * [Profile](#profile)
   * [ThreadPool](#threadpool)
 
-Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
+Since `uint8_t` is a very useful type for image processing (or anything dealing with binary data) the library typedefs `uint8_t` to `byte` which is quicker to type and looks tidier.
 
 
 ## Image<>
