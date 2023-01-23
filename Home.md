@@ -1,11 +1,9 @@
 # Library Classes
 
-  * [Buffer<>](#buffer)
   * [Image<>](#image)
   * [ResetEvent](#resetevent)
   * [DateTime](#datetime)
   * [Logger](#logger)
-  * [Path](#path)
   * [Maths](#maths)
   * [Reverse](#reverse)
   * [KeyIterator](#keyiterator)
@@ -17,27 +15,6 @@
 
 Since `unsigned char` is a very useful type for image processing (or anything dealing with binary data) the library typedefs `unsigned char` to `byte` which is quicker to type and looks tidier.
 
-
-## Buffer<>
-
-A `Buffer` is a container primarily used as storage for the `Image` class but can be useful elsewhere.
-
-```cpp
-#include <emergent/struct/Buffer.hpp>
-using namespace emergent;
-
-int main(int argc, char *argv[])
-{
-    // Create buffer of size 256
-    Buffer<byte> buffer(256);
-    
-    // Assign all values in the buffer to 255
-    buffer = 255;
-
-    // Implicitly casts to byte* to give raw access to the underlying data
-    byte *b = buffer;
-}
-```
 
 ## Image<>
 
@@ -63,10 +40,10 @@ int main(int argc, char *argv[])
     {
         // Implicitly cast to byte* to give raw access to the underlying data
         byte *g  = grey;
-        int size = grey.Size();
+        const size_t size = grey.Size();
 
         // Simple inversion of pixel values
-        for (int i=0; i<size; i++, g++)
+        for (size_t i=0; i<size; i++, g++)
         {
             *g = 255 - *g;
         } 
@@ -120,37 +97,6 @@ int main(int argc, char *argv[])
 
     // Formatted logging
     Log::Error("There was an error: %s", errorString);
-}
-```
-
-
-## Path
-
-This is a helper for manipulating paths, checking their status, iterating over directories and creation/deletion. It borrows from the [boost](http://www.boost.org/) filesystem implementation.
-
-NOTE: The backend is only implemented for linux at this time. It may not be worth completing since a [filesystem technical specification](http://isocpp.org/blog/2013/06/new-paper-n3693-working-draft-technical-specification-file-system-beman-daw) is being developed as part of the C++ standards which would render it redundant.
-
-```cpp
-#include <emergent/Path.hpp>
-using namespace emergent;
-
-int main(int argc, char *argv[])
-{
-    // Initialise a path to a directory
-    Path path = "/home";
-
-    // Paths can be concatenated
-    path = path / "test";
-
-    // Iterate over directory "/home/test"
-    for (auto &child : path.children())
-    {
-        // Check if child is a file
-        if (child.file())
-        {
-            cout << child.filename() << endl;
-        }
-    }
 }
 ```
 
